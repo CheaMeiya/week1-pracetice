@@ -1,0 +1,67 @@
+ <!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Quiz</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="quiz.js"></script>
+  </head>
+  <body>
+    <div id="nav-mode">
+      <button onclick="showQuizHome()">Quiz Mode</button>
+      <button onclick="showEdition()">Edit Mode</button>
+    </div>
+
+    <div id="start" style="display: none">Start Quiz!</div>
+
+    <div id="quiz">
+      <div id="question">QQQQQQQQ</div>
+
+      <div id="progress-container">
+        <div id="progress-bar"></div>
+      </div>
+
+      <div id="choices">
+        <div class="choice" id="A" onclick="onPlayerSubmit('A')">AAAA</div>
+        <div class="choice" id="B" onclick="onPlayerSubmit('B')">BBBB</div>
+        <div class="choice" id="C" onclick="onPlayerSubmit('C')">CCCC</div>
+        <div class="choice" id="D" onclick="onPlayerSubmit('D')">DD</div>
+      </div>
+
+      <div id="scoreContainer" style="display: none"></div>
+    </div>
+
+    <div id="edition-view" style="display: none;">
+      <div id="edition-container">
+        <button class="add-btn" onclick="openEditDialog()">Add question</button>
+        <div id="questions-list">
+          </div>
+      </div>
+    </div>
+
+    <div id="question-dialog" style="display: none;" class="modal-overlay">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="dialog-title">Create new question</h3>
+        </div>
+        <div class="modal-body">
+          <label>Title</label>
+          <input type="text" id="edit-title" placeholder="Question title">
+          
+          <label>Answers (Click input to select the CORRECT one)</label>
+          <div class="bonus-inputs">
+            <input type="text" id="edit-A" placeholder="Answer A" onclick="setCorrect('A')">
+            <input type="text" id="edit-B" placeholder="Answer B" onclick="setCorrect('B')">
+            <input type="text" id="edit-C" placeholder="Answer C" onclick="setCorrect('C')">
+            <input type="text" id="edit-D" placeholder="Answer D" onclick="setCorrect('D')">
+          </div>
+          <input type="hidden" id="edit-correct">
+        </div>
+        <div class="modal-footer">
+          <button onclick="hide(dom_dialog)" class="cancel-btn">Cancel</button>
+          <button id="save-question-btn" class="create-btn">Create</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

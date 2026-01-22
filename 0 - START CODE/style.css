@@ -1,0 +1,136 @@
+/* --- ORIGINAL STYLES --- */
+body {
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  justify-content: center;
+  align-items: center;
+  background-color: rgb(187, 128, 255);
+  font-size: 30px;
+  font-family: calibri;
+  box-sizing: border-box;
+}
+
+#start {
+  background-color: white;
+  border-radius: 20px;
+  padding: 20px;
+  font-size: 300%;
+  cursor: pointer;
+}
+
+#quiz {
+  width: 800px;
+  max-width: 80%;
+  background-color: white;
+  border-radius: 20px;
+  padding: 10px;
+}
+
+#question {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#choices {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 10px;
+  margin: 20px 0;
+  justify-content: center;
+  align-items: center;
+}
+
+.choice {
+  display: inline-block;
+  width: 135px;
+  text-align: center;
+  border: 1px solid grey;
+  border-radius: 5px;
+  cursor: pointer;
+  padding: 5px;
+}
+.choice:hover { border: 1px solid rgb(15, 15, 15); }
+
+/* --- BONUS: PROGRESS BAR --- */
+#progress-container {
+  width: 100%;
+  height: 20px;
+  background-color: #eee;
+  border-radius: 10px;
+  margin: 15px 0;
+  overflow: hidden;
+}
+
+#progress-bar {
+  width: 0%;
+  height: 100%;
+  background-color: #4CAF50;
+  transition: width 0.3s ease;
+}
+
+/* --- EDITION VIEW STYLES --- */
+#nav-mode { position: absolute; top: 10px; right: 10px; }
+#nav-mode button { padding: 10px; cursor: pointer; }
+
+#edition-container {
+  background-color: #bcbcbc;
+  padding: 20px;
+  width: 700px;
+  border-radius: 4px;
+}
+
+.add-btn {
+  background-color: #811281;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+.question-item {
+  background-color: white;
+  margin: 10px 0;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 20px;
+  font-size: 20px;
+}
+
+/* --- DIALOG & BONUS SELECTION --- */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex; justify-content: center; align-items: center;
+}
+
+.modal-content {
+  background: white;
+  width: 500px;
+  border-radius: 5px;
+  overflow: hidden;
+  font-size: 18px;
+}
+
+.modal-header { background: #811281; color: white; padding: 15px; }
+.modal-body { padding: 20px; display: flex; flex-direction: column; gap: 5px; }
+.modal-body label { font-weight: bold; margin-top: 10px; font-size: 14px; }
+.modal-body input { padding: 8px; border: 1px solid #ccc; }
+
+.modal-footer { padding: 15px; text-align: right; }
+.cancel-btn { background: #e0e0e0; border: none; padding: 8px 15px; cursor: pointer; }
+.create-btn { background: #811281; color: white; border: none; padding: 8px 15px; cursor: pointer; }
+
+/* Bonus Correct Answer Highlight */
+.is-correct {
+  border: 2px solid #4CAF50 !important;
+  background-color: #e8f5e9;
+}
